@@ -233,7 +233,19 @@ As respostas mostraram que a página principal do DVWA estava acessível após o
 ![Erro HTTP 404 durante a tentativa com Medusa](evidencias/11-error404.png)
 
 ---
+## Medidas de prevenção e mitigação
 
+Com base nos testes realizados, algumas medidas podem ajudar a reduzir os riscos de ataques de força bruta e tentativas indevidas de autenticação:
+
+- **Política de senhas:** utilizar senhas fortes, longas e exclusivas para cada conta.
+- **Limitação de tentativas:** implementar limites de tentativas de autenticação e bloqueios temporários após várias falhas.
+- **Monitoramento:** acompanhar registros de autenticação para identificar tentativas repetidas e acessos suspeitos.
+- **Proteção dos serviços:** restringir o acesso ao SMB e FTP somente aos dispositivos e usuários autorizados.
+- **Desativação de serviços desnecessários:** manter ativos apenas os serviços realmente utilizados.
+- **Autenticação adicional:** utilizar autenticação multifator sempre que disponível.
+
+Essas medidas ajudam a dificultar ataques automatizados, reduzir acessos não autorizados e melhorar a segurança dos serviços.
+---
 ## Conclusão
 
 Durante este projeto, trabalhei com diferentes ferramentas e serviços em um laboratório virtual, desde a identificação de portas até os testes de autenticação.
