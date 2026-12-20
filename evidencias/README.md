@@ -1,1 +1,0 @@
-# Evidências do laboratório Medusa
