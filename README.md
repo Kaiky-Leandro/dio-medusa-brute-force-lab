@@ -45,7 +45,7 @@ Comecei utilizando o Nmap para verificar as portas abertas e os serviços em exe
 
 A varredura apresentou diferentes serviços disponíveis, entre eles FTP, SSH, HTTP e SMB. A partir desses resultados, escolhi o SMB para iniciar os testes de autenticação.
 
-![Resultado da varredura inicial com Nmap](evidências/1-nmap.png)
+![Resultado da varredura inicial com Nmap](evidencias/1-nmap.png)
 
 ### Etapa 02 — Identificação do serviço SMB
 
@@ -74,11 +74,11 @@ Entre os compartilhamentos identificados estavam `tmp`, `opt` e `IPC$`. Também 
 
 **Evidências da enumeração:**
 
-![Enumeração SMB com Enum4linux](evidências/2-enum4linux1.png)
+![Enumeração SMB com Enum4linux](evidencias/2-enum4linux1.png)
 
-![Informações adicionais do Enum4linux](evidências/2-enum4linux2.png)
+![Informações adicionais do Enum4linux](evidencias/2-enum4linux2.png)
 
-![Resultados da enumeração de usuários e compartilhamentos](evidências/2-enum4linux3.png)
+![Resultados da enumeração de usuários e compartilhamentos](evidencias/2-enum4linux3.png)
 
 ### Etapa 04 — Preparação das listas para autenticação SMB
 
@@ -107,7 +107,7 @@ Durante a execução, encontrei uma combinação aceita pelo servidor:
 
 O resultado apresentou a mensagem `ACCOUNT FOUND` e a indicação `Access Allowed`, confirmando que a autenticação foi aceita.
 
-![Resultado do teste SMB com Medusa](evidências/3-medusa-smb.png)
+![Resultado do teste SMB com Medusa](evidencias/3-medusa-smb.png)
 
 ### Etapa 06 — Validação das credenciais e acesso aos compartilhamentos SMB
 
@@ -123,9 +123,9 @@ Depois, acessei o compartilhamento `tmp` e executei o comando `ls` para visualiz
 
 Dessa forma, confirmei que as credenciais encontradas pelo Medusa também funcionavam na conexão manual com o serviço SMB.
 
-![Listagem dos compartilhamentos SMB](evidências/4-smbclient1.png)
+![Listagem dos compartilhamentos SMB](evidencias/4-smbclient1.png)
 
-![Acesso ao compartilhamento SMB](evidências/4-smbclient2.png)
+![Acesso ao compartilhamento SMB](evidencias/4-smbclient2.png)
 
 ### Etapa 07 — Identificação e conexão com o serviço FTP
 
@@ -149,7 +149,7 @@ A execução começou a realizar as tentativas, mas foi interrompida manualmente
 
 Por esse motivo, não considerei essa execução como uma tentativa concluída nem como uma descoberta de credenciais pelo Medusa.
 
-![Tentativa de autenticação FTP com Medusa](evidências/5-medusa-ftp.png)
+![Tentativa de autenticação FTP com Medusa](evidencias/5-medusa-ftp.png)
 
 ### Etapa 09 — Validação manual do acesso FTP
 
@@ -164,7 +164,7 @@ Após informar os dados, recebi a mensagem `230 Login successful`. Também execu
 
 Com isso, confirmei que as credenciais permitiam acessar o FTP, embora essa validação tenha sido feita manualmente, e não pelo Medusa.
 
-![Validação manual do acesso FTP](evidências/6-ftp-validação.png)
+![Validação manual do acesso FTP](evidencias/6-ftp-validacao.png)
 
 ### Etapa 10 — Análise do formulário de autenticação do DVWA
 
@@ -185,9 +185,9 @@ Realizei testes manuais com credenciais incorretas e recebi a mensagem `Username
 
 Em seguida, testei `admin/password` e a aplicação apresentou a mensagem `Welcome to the password protected area admin`, confirmando o acesso.
 
-![Acesso ao DVWA](evidências/7-dvwa-login.png)
+![Acesso ao DVWA](evidencias/7-dvwa-login.png)
 
-![Inspeção dos campos do formulário](evidências/8-dvwa-fornulário.png)
+![Inspeção dos campos do formulário](evidencias/8-dvwa-formulario.png)
 
 ### Etapa 11 — Configuração do módulo web-form do Medusa
 
@@ -209,7 +209,7 @@ A consulta apresentou as opções de configuração do módulo:
 
 Com a ajuda do próprio módulo, analisei os parâmetros necessários para configurar a tentativa de autenticação pelo formulário do DVWA.
 
-![Opções disponíveis no módulo web-form](evidências/10-medusa-web-form.png)
+![Opções disponíveis no módulo web-form](evidencias/10-medusa-web-form.png)
 
 ### Etapa 12 — Tentativa de autenticação web e erro HTTP 404
 
@@ -228,9 +228,9 @@ Também utilizei o `curl` para consultar as respostas HTTP da aplicação. Duran
 
 As respostas mostraram que a página principal do DVWA estava acessível após os redirecionamentos, mas a tentativa automatizada pelo módulo `web-form` continuou retornando erro.
 
-![Respostas HTTP observadas com cURL](evidências/9-curl-respóstas.png)
+![Respostas HTTP observadas com cURL](evidencias/9-curl-respostas.png)
 
-![Erro HTTP 404 durante a tentativa com Medusa](evidências/11-error404.png)
+![Erro HTTP 404 durante a tentativa com Medusa](evidencias/11-error404.png)
 
 ---
 
