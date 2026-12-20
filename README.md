@@ -164,7 +164,7 @@ Após informar os dados, recebi a mensagem `230 Login successful`. Também execu
 
 Com isso, confirmei que as credenciais permitiam acessar o FTP, embora essa validação tenha sido feita manualmente, e não pelo Medusa.
 
-![Validação manual do acesso FTP](evidencias/6-ftp-validacao.png)
+![Validação manual do acesso FTP](evidencias/6-ftp-validação.png)
 
 ### Etapa 10 — Análise do formulário de autenticação do DVWA
 
@@ -187,7 +187,7 @@ Em seguida, testei `admin/password` e a aplicação apresentou a mensagem `Welco
 
 ![Acesso ao DVWA](evidencias/7-dvwa-login.png)
 
-![Inspeção dos campos do formulário](evidencias/8-dvwa-formulario.png)
+![Inspeção dos campos do formulário](evidencias/8-dvwa-fornulário.png)
 
 ### Etapa 11 — Configuração do módulo web-form do Medusa
 
@@ -228,7 +228,7 @@ Também utilizei o `curl` para consultar as respostas HTTP da aplicação. Duran
 
 As respostas mostraram que a página principal do DVWA estava acessível após os redirecionamentos, mas a tentativa automatizada pelo módulo `web-form` continuou retornando erro.
 
-![Respostas HTTP observadas com cURL](evidencias/9-curl-respostas.png)
+![Respostas HTTP observadas com cURL](evidencias/9-curl-respóstas.png)
 
 ![Erro HTTP 404 durante a tentativa com Medusa](evidencias/11-error404.png)
 
